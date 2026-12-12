@@ -1,0 +1,426 @@
+
+/* =========================
+   HALAMAN MATERI
+========================= */
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: #eaf5e6;
+}
+
+/* BACKGROUND KHUSUS TUMBUHAN */
+body.kategori-tumbuhan {
+    background-image:
+        linear-gradient(
+            rgba(234, 245, 230, 0.55),
+            rgba(234, 245, 230, 0.55)
+        ),
+        url("../assets/tum.jpg");
+
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+
+.materi-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 6% 12px;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+
+    border-radius: 22px;
+    background: #ffffff;
+    color: #315c3b;
+
+    text-decoration: none;
+    font-size: 32px;
+
+    box-shadow: 0 5px 14px rgba(40, 80, 50, 0.10);
+    transition: transform 0.2s;
+}
+
+.back-button:active {
+    transform: scale(0.92);
+}
+
+/* JUDUL KATEGORI */
+
+.materi-heading {
+    padding: 12px 22px;
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 5px 15px rgba(40, 80, 50, 0.06);
+}
+
+.materi-heading h1 {
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 700;
+    color: #315c3b;
+}
+
+.materi-heading p {
+    margin-top: 5px;
+    font-size: clamp(15px, 1.5vw, 20px);
+    color: #58765c;
+}
+
+/* =========================
+   KONTEN MATERI
+========================= */
+
+.materi-container {
+    width: 90%;
+    max-width: 1450px;
+
+    margin: 0 auto;
+    padding: 10px 0 35px;
+}
+
+/* =========================
+   GRID KARTU MATERI
+========================= */
+
+.materi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: clamp(18px, 2vw, 30px);
+    width: 100%;
+}
+
+/* =========================
+   CARD MATERI
+========================= */
+
+.materi-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    min-height: clamp(330px, 46vh, 410px);
+
+    padding: clamp(25px, 2.5vw, 38px);
+
+    border-radius: 32px;
+    background: #ffffff;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+
+    box-shadow:
+        0 8px 0 rgba(75, 115, 65, 0.07),
+        0 13px 25px rgba(40, 80, 50, 0.09);
+
+    text-decoration: none;
+    color: #315c3b;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* WARNA CARD BERGANTIAN */
+
+.materi-card:nth-child(1) {
+    background: linear-gradient(145deg, #f0f8e8, #e0f0d3);
+}
+
+.materi-card:nth-child(2) {
+    background: linear-gradient(145deg, #e8f6ef, #d2ecdf);
+}
+
+.materi-card:nth-child(3) {
+    background: linear-gradient(145deg, #edf5ff, #dceaff);
+}
+
+.materi-card:nth-child(4) {
+    background: linear-gradient(145deg, #fff5df, #ffebc4);
+}
+
+/* DEKORASI CARD */
+
+.materi-card::before {
+    content: "";
+
+    position: absolute;
+    width: 145px;
+    height: 145px;
+
+    top: -48px;
+    right: -42px;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.38);
+}
+
+.materi-card::after {
+    content: "";
+
+    position: absolute;
+    width: 75px;
+    height: 75px;
+
+    bottom: -32px;
+    left: -25px;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* IKON */
+
+.materi-icon {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(85px, 7vw, 115px);
+    height: clamp(85px, 7vw, 115px);
+    flex-shrink: 0;
+
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.85);
+
+    font-size: clamp(45px, 4vw, 65px);
+
+    box-shadow: 0 7px 16px rgba(50, 90, 50, 0.08);
+
+    transition: transform 0.25s ease;
+}
+
+/* INFORMASI MATERI */
+
+.materi-info {
+    position: relative;
+    z-index: 1;
+}
+
+/* NOMOR MATERI */
+
+.materi-number {
+    display: inline-block;
+
+    margin-bottom: 13px;
+    padding: 7px 13px;
+
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.7);
+
+    font-size: clamp(13px, 1.1vw, 16px);
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #719263;
+}
+
+/* JUDUL */
+
+.materi-info h2 {
+    font-size: clamp(23px, 1.9vw, 31px);
+    line-height: 1.35;
+    font-weight: 700;
+
+    color: #315c3b;
+}
+
+/* DESKRIPSI */
+
+.materi-info p {
+    margin-top: 13px;
+
+    font-size: clamp(16px, 1.35vw, 20px);
+    line-height: 1.6;
+
+    color: #657d68;
+}
+
+/* PANAH */
+
+.materi-arrow {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+
+    font-size: 28px;
+    color: #477c65;
+    transition: transform 0.3s ease;
+}
+
+/* =========================
+   EFEK CARD
+========================= */
+
+.materi-card:active {
+    transform: scale(0.97);
+}
+
+@media (hover: hover) {
+    .materi-card:hover {
+        transform: translateY(-7px);
+
+        box-shadow:
+            0 10px 0 rgba(75, 115, 65, 0.07),
+            0 20px 30px rgba(40, 80, 50, 0.15);
+    }
+
+    .materi-card:hover .materi-icon {
+        transform: translateY(-4px) rotate(-3deg);
+    }
+
+.materi-card:hover .materi-arrow {
+    transform: translateX(6px);
+}
+}
+
+/* =========================
+   LAPTOP / LAYAR SEDANG
+========================= */
+
+@media (max-width: 1000px) {
+    .materi-container {
+        width: 92%;
+    }
+
+    .materi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .materi-card {
+        min-height: 330px;
+        padding: 28px;
+    }
+
+    .materi-info h2 {
+        font-size: 25px;
+    }
+
+    .materi-info p {
+        font-size: 17px;
+    }
+}
+
+/* =========================
+   HP
+========================= */
+
+@media (max-width: 550px) {
+    .materi-header {
+        padding: 18px 5% 10px;
+        gap: 13px;
+    }
+
+    .back-button {
+        width: 50px;
+        height: 50px;
+        border-radius: 17px;
+        font-size: 26px;
+    }
+
+    .materi-heading {
+        padding: 10px 15px;
+        border-radius: 18px;
+    }
+
+    .materi-heading h1 {
+        font-size: 27px;
+    }
+
+    .materi-heading p {
+        font-size: 14px;
+    }
+
+    .materi-container {
+        width: 90%;
+        padding-top: 10px;
+    }
+
+    .materi-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .materi-card {
+        min-height: 0;
+        padding: 25px;
+        gap: 18px;
+        border-radius: 27px;
+    }
+
+    .materi-icon {
+        width: 78px;
+        height: 78px;
+        font-size: 42px;
+        border-radius: 23px;
+    }
+
+    .materi-number {
+        font-size: 13px;
+    }
+
+    .materi-info h2 {
+        font-size: 23px;
+    }
+
+    .materi-info p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .materi-arrow {
+        right: 22px;
+        bottom: 20px;
+        width: 38px;
+        height: 38px;
+        font-size: 24px;
+    }
+}
+
+/* =========================
+   AKSESIBILITAS
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .materi-card,
+    .materi-icon,
+    .materi-arrow {
+        transition: none;
+    }
+}
+
+/* HILANGKAN PANAH CARD DI HP */
+@media (max-width: 767px) {
+    .materi-card .materi-arrow {
+        display: none;
+    }
+}

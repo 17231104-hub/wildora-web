@@ -1,0 +1,684 @@
+
+/* =====================================
+   WILDORA - HALAMAN DUNIA EKOSISTEM
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.ecosystem-page {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    font-family: 'Fredoka', sans-serif;
+    background: #f3f7ed;
+    color: #344d39;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* =====================================
+   HERO / PEMBUKA
+===================================== */
+
+.ecosystem-hero {
+    position: relative;
+    width: 100%;
+    min-height: 520px;
+    aspect-ratio: 16 / 9;
+    max-height: 650px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 75px 8% 50px;
+    text-align: center;
+    color: white;
+
+    background:
+        linear-gradient(
+            rgba(20, 58, 38, 0.55),
+            rgba(20, 58, 38, 0.65)
+        ),
+        url("../../assets/ekosistem.png");
+
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 780px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(5px);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    margin: 20px 0 15px;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.15;
+    color: white;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.hero-content p {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: white;
+}
+
+/* =====================================
+   TOMBOL MULAI JELAJAHI
+===================================== */
+
+.explore-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 22px;
+    padding: 10px 19px;
+    border-radius: 50px;
+
+    background: rgba(255,255,255,0.25);
+    border: 1px solid rgba(255,255,255,0.65);
+    color: white;
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.explore-button::after {
+    content: "➜";
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.explore-button:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+.explore-button:hover::after {
+    transform: translateX(3px);
+}
+
+/* =====================================
+   TOMBOL KEMBALI KE BERANDA
+===================================== */
+
+.ecosystem-back {
+    position: absolute;
+    top: 25px;
+    left: 6%;
+    z-index: 5;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 11px 19px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+
+    visibility: visible;
+    opacity: 1;
+    transition: 0.25s ease;
+}
+
+.ecosystem-back:hover {
+    background: white;
+    color: #365d3c;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   KONTEN UTAMA
+===================================== */
+
+.ecosystem-content {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 35px 6% 70px;
+}
+
+/* =====================================
+   BAGIAN MATERI
+===================================== */
+
+.ecosystem-section {
+    position: relative;
+    padding: 65px 0;
+    border-bottom: 2px dashed #c8d9bd;
+}
+
+.ecosystem-section:last-child {
+    border-bottom: none;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #315d3b;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 500;
+}
+
+/* =====================================
+   GAMBAR MATERI
+===================================== */
+
+.section-visual {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    margin: 25px auto 30px;
+    overflow: hidden;
+    border-radius: 24px;
+
+    background: #e5eedf;
+    box-shadow: 0 8px 22px rgba(49,93,59,0.10);
+}
+
+.section-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 24px;
+}
+
+/* =====================================
+   PENJELASAN MATERI
+===================================== */
+
+.section-text {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.section-text p {
+    margin: 13px 0;
+    color: #526653;
+    font-size: 17px;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+/* =====================================
+   FAKTA MENARIK
+===================================== */
+
+.fun-fact {
+    position: relative;
+    margin-top: 30px;
+    padding: 24px 28px;
+
+    border-left: 6px solid #8caf70;
+    border-radius: 0 20px 20px 0;
+    background: #e5efdc;
+}
+
+.fun-fact strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #42683c;
+    font-size: 20px;
+}
+
+.fun-fact p {
+    margin: 0;
+    color: #526653;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =====================================
+   CONTOH KOMPONEN EKOSISTEM
+===================================== */
+
+.example-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.example-row > div {
+    position: relative;
+    padding: 12px 5px 15px 18px;
+    background: transparent;
+    border-radius: 0;
+    border-bottom: none;
+    border-left: 3px solid #a7c68e;
+    transition: 0.3s ease;
+}
+
+.example-row > div::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: -8px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #8ebd78;
+    border: 3px solid #f5f8ef;
+}
+
+.example-row > div:hover {
+    transform: translateY(-5px);
+}
+
+.example-row strong {
+    display: block;
+    margin-bottom: 9px;
+    color: #456d3e;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.example-row p {
+    margin: 0;
+    color: #637463;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =====================================
+   RANTAI MAKANAN
+===================================== */
+
+.food-chain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    margin-top: 35px;
+    padding: 28px 20px;
+    border-radius: 22px;
+    background: #e7f0df;
+}
+
+.food-chain span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 19px;
+
+    border: 2px solid #c9dfbd;
+    border-radius: 30px;
+    background: white;
+    color: #456d3e;
+
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.food-chain b {
+    color: #7b9e64;
+    font-size: 25px;
+}
+
+/* =====================================
+   BAGIAN PENUTUP
+===================================== */
+
+.ecosystem-ending {
+    display: flex;
+    justify-content: center;
+    padding: 45px 20px 60px;
+    background: transparent;
+}
+
+.ecosystem-ending h2 {
+    color: #315d3b;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.ecosystem-footer {
+    padding: 25px 15px;
+    text-align: center;
+    background: #dcebd2;
+    color: #52734a;
+    font-size: 14px;
+}
+
+/* =====================================
+   RANTAI MAKANAN - TANPA GARIS BAWAH
+===================================== */
+
+#rantai-makanan {
+    border-bottom: none !important;
+}
+
+#rantai-makanan::after {
+    display: none !important;
+}
+
+/* =====================================
+   RESPONSIVE TABLET
+===================================== */
+
+@media (max-width: 900px) {
+    .ecosystem-hero {
+        min-height: 420px;
+    }
+
+    .example-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =====================================
+   RESPONSIVE HP
+===================================== */
+
+@media (max-width: 600px) {
+
+    .ecosystem-page {
+        min-height: 100svh;
+    }
+
+    .ecosystem-hero {
+        min-height: 390px;
+        max-height: none;
+        aspect-ratio: auto;
+        padding: 85px 6% 40px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .ecosystem-back {
+        top: 16px;
+        left: 5%;
+        padding: 10px 16px;
+        font-size: 13px;
+        border-radius: 25px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-label {
+        font-size: 11px;
+        padding: 8px 15px;
+    }
+
+    .hero-content h1 {
+        margin: 17px 0 12px;
+        font-size: clamp(30px, 9vw, 38px);
+        line-height: 1.2;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .explore-button {
+        margin-top: 20px;
+        padding: 10px 18px;
+        font-size: 13px;
+    }
+
+    .ecosystem-content {
+        padding: 12px 6% 35px;
+    }
+
+    .ecosystem-section {
+        padding: 38px 0;
+    }
+
+    .section-heading {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .section-number {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 13px;
+        font-size: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 22px;
+        line-height: 1.3;
+    }
+
+    .section-visual {
+        margin: 18px auto 22px;
+        border-radius: 17px;
+    }
+
+    .section-visual img {
+        border-radius: 17px;
+    }
+
+    .section-text p {
+        font-size: 14px;
+        line-height: 1.8;
+        text-align: left;
+    }
+
+    .fun-fact {
+        padding: 18px;
+        margin-top: 20px;
+        border-left-width: 5px;
+        border-radius: 0 15px 15px 0;
+    }
+
+    .fun-fact strong {
+        font-size: 17px;
+    }
+
+    .fun-fact p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .example-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .example-row > div {
+        padding: 14px 14px 14px 18px;
+    }
+
+    .example-row strong {
+        font-size: 16px;
+    }
+
+    .example-row p {
+        font-size: 13px;
+    }
+
+    .food-chain {
+        gap: 8px;
+        padding: 18px 10px;
+        margin-top: 25px;
+        border-radius: 17px;
+    }
+
+    .food-chain span {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .food-chain b {
+        font-size: 17px;
+    }
+
+    .ecosystem-ending {
+        padding: 30px 15px 40px;
+        border-radius: 18px;
+    }
+
+    .ecosystem-ending h2 {
+        font-size: 23px;
+        text-align: center;
+    }
+
+    .ecosystem-ending p {
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .ecosystem-footer {
+        padding: 20px 12px;
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   HP KECIL
+===================================== */
+
+@media (max-width: 380px) {
+
+    .ecosystem-hero {
+        min-height: 360px;
+        padding: 78px 5% 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+    }
+
+    .ecosystem-back {
+        padding: 8px 13px;
+        font-size: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .food-chain span {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
+/* =====================================
+   HP LANDSCAPE
+===================================== */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .ecosystem-hero {
+        min-height: 340px;
+        max-height: none;
+        aspect-ratio: auto;
+        padding: 75px 8% 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+}
+
+/* =====================================
+   TOMBOL KEMBALI KE BERANDA
+===================================== */
+
+.ecosystem-ending {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px 60px;
+}
+
+.ecosystem-home-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 28px !important;
+
+    background: #426d4b !important;
+    color: #ffffff !important;
+
+    border: 2px solid #426d4b !important;
+    border-radius: 30px;
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    box-shadow: 0 5px 14px rgba(49, 93, 59, 0.18);
+    transition: 0.25s ease;
+}
+
+.ecosystem-home-button::after {
+    content: none !important;
+}
+
+.ecosystem-home-button:hover {
+    background: #315d3b !important;
+    color: #ffffff !important;
+    border-color: #315d3b !important;
+    transform: translateY(-3px);
+}

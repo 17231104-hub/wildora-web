@@ -1,0 +1,961 @@
+
+/* =========================
+   DASAR HALAMAN
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.plant-detail-page {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background-image:
+        linear-gradient(
+            rgba(234, 245, 230, 0.48),
+            rgba(234, 245, 230, 0.48)
+        ),
+        url("../../assets/tum.jpg");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.detail-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    padding: 30px 5% 20px;
+
+    text-align: center;
+}
+
+.detail-header h1 {
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 15px 30px;
+
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+
+    box-shadow: 0 6px 18px rgba(40, 80, 50, 0.10);
+
+    color: #254d35;
+    font-size: 25px;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   AREA KONTEN
+========================= */
+
+.plant-detail-container {
+    width: 100%;
+    max-width: 950px;
+
+    margin: 0 auto;
+    padding: 12px 25px 50px;
+}
+
+
+/* =========================
+   PENGENALAN MATERI
+========================= */
+
+.plant-introduction {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto 28px;
+    padding: 22px;
+
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.91);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+
+    box-shadow: 0 8px 22px rgba(40, 80, 50, 0.10);
+}
+
+.intro-text {
+    min-width: 0;
+}
+
+.intro-text h2 {
+    margin: 0 0 10px;
+    color: #315c3b;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.intro-text p {
+    margin: 0 0 10px;
+    color: #58715e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================
+   MODEL 3D
+========================= */
+
+.plant-3d-introduction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+    padding: 22px 28px 26px;
+
+    text-align: center;
+}
+
+.plant-3d-introduction model-viewer {
+    display: block;
+
+    width: 100%;
+    max-width: 520px;
+    height: 330px;
+
+    background: transparent;
+    --poster-color: transparent;
+}
+
+.plant-3d-introduction .intro-text {
+    width: 100%;
+    max-width: 650px;
+}
+
+.plant-3d-introduction .intro-text h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.plant-3d-introduction .intro-text p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   ANIMASI JENIS TUMBUHAN
+========================= */
+
+.plant-animation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto 22px;
+    padding: 10px;
+}
+
+.plant-animation img {
+    display: block;
+
+    width: 100%;
+    max-height: 250px;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   GRID CARD
+========================= */
+
+.plant-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+
+    width: 100%;
+    max-width: 950px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================
+   CARD UMUM
+========================= */
+
+.plant-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+
+    border-radius: 24px;
+
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+
+    box-shadow: 0 7px 20px rgba(40, 80, 50, 0.10);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.plant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(40, 80, 50, 0.16);
+}
+
+.plant-card:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================
+   FOTO CARD
+========================= */
+
+.plant-card-image {
+    width: 100%;
+    height: 220px;
+
+    margin-bottom: 12px;
+
+    overflow: hidden;
+    border-radius: 17px;
+
+    background: #edf6e9;
+}
+
+.plant-card-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.35s ease;
+}
+
+.plant-card:hover .plant-card-image img {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   JUDUL CARD
+========================= */
+
+.plant-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 38px;
+
+    margin: 0 0 12px;
+    padding: 7px;
+
+    border-radius: 11px;
+
+    background: #e8f4e5;
+    border: 1px solid #c9dfc2;
+
+    color: #315c3b;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* =========================
+   DESKRIPSI CARD
+========================= */
+
+.plant-card-description {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 130px;
+
+    padding: 13px;
+
+    border-radius: 16px;
+
+    background: #f7fbf5;
+    border: 1px solid #e0ecdc;
+}
+
+.plant-card-description p {
+    margin: 0;
+
+    color: #526d5a;
+
+    font-size: 13px;
+    line-height: 1.75;
+    text-align: center;
+}
+
+
+/* =========================
+   BOX PENGINGAT
+========================= */
+
+.plant-summary {
+    width: 100%;
+    max-width: 950px;
+
+    margin: 28px auto 25px;
+    padding: 25px;
+
+    border-radius: 24px;
+
+    background: rgba(233, 245, 217, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+
+    box-shadow: 0 7px 18px rgba(40, 80, 50, 0.08);
+}
+
+.plant-summary h2 {
+    margin: 0 0 13px;
+
+    color: #315c3b;
+    font-size: 22px;
+}
+
+.plant-summary p {
+    margin: 0;
+
+    color: #526d50;
+
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+
+/* =========================
+   MATERI JENIS TUMBUHAN
+========================= */
+
+#jenis-tumbuhan .plant-introduction {
+    grid-template-columns: 1fr;
+}
+
+
+/* Susunan card jenis tumbuhan */
+
+#jenis-tumbuhan .plant-card-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+#jenis-tumbuhan .plant-card {
+    display: block;
+
+    width: 100%;
+    max-width: 850px;
+
+    height: auto;
+    min-height: 0;
+}
+
+
+/* Foto dan penjelasan */
+
+#jenis-tumbuhan .plant-card-main {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 14px 18px;
+
+    width: 100%;
+}
+
+#jenis-tumbuhan .plant-card-content {
+    display: contents;
+}
+
+
+/* Judul card */
+
+#jenis-tumbuhan .plant-card-content .plant-card-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    width: 100%;
+    margin: 0;
+}
+
+
+/* Foto utama */
+
+#jenis-tumbuhan .plant-card-main .plant-card-image {
+    grid-column: 1;
+    grid-row: 2;
+
+    width: 100%;
+    height: 220px;
+    margin: 0;
+
+    overflow: hidden;
+    border-radius: 17px;
+    background: #edf6e9;
+}
+
+#jenis-tumbuhan .plant-card-main .plant-card-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Penjelasan di samping foto */
+
+#jenis-tumbuhan .plant-card-content .plant-card-description {
+    grid-column: 2;
+    grid-row: 2;
+
+    display: block;
+
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+
+    color: #526d5a;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+#jenis-tumbuhan .plant-card-content .plant-card-description p {
+    margin: 0;
+
+    color: #526d5a;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+
+/* Contoh tumbuhan */
+
+#jenis-tumbuhan .plant-example-section {
+    width: 100%;
+    margin-top: 24px;
+}
+
+#jenis-tumbuhan .plant-example-title {
+    margin: 0 0 14px;
+
+    color: #456653;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+}
+
+#jenis-tumbuhan .plant-example-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+
+    width: 100%;
+    margin: 0;
+}
+
+#jenis-tumbuhan .plant-example-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    padding: 10px;
+    gap: 8px;
+
+    background: #f0f8f2;
+    border-radius: 16px;
+}
+
+#jenis-tumbuhan .plant-example-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+
+    overflow: hidden;
+    border-radius: 12px;
+    background: white;
+}
+
+#jenis-tumbuhan .plant-example-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+#jenis-tumbuhan .plant-example-item span {
+    color: #285d43;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.4;
+}
+
+
+/* =========================
+   TOMBOL KEMBALI
+========================= */
+
+.finish-button {
+    display: block;
+
+    width: 100%;
+    max-width: 950px;
+
+    margin: 0 auto;
+    padding: 16px;
+
+    border-radius: 17px;
+
+    background: #315c3b;
+    box-shadow: 0 5px 13px rgba(40, 80, 50, 0.15);
+
+    color: white;
+    text-decoration: none;
+    text-align: center;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.finish-button:hover {
+    background: #254d35;
+    transform: translateY(-2px);
+}
+
+.finish-button:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================
+   RESPONSIVE HP
+========================= */
+
+@media (max-width: 600px) {
+
+    .detail-header {
+        padding: 25px 4% 15px;
+    }
+
+    .detail-header h1 {
+        padding: 12px 18px;
+        font-size: 20px;
+    }
+
+    .plant-detail-container {
+        padding: 8px 15px 35px;
+    }
+
+    .plant-introduction {
+        grid-template-columns: 100px minmax(0, 1fr);
+        gap: 14px;
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .intro-text h2 {
+        font-size: 18px;
+    }
+
+    .intro-text p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .plant-3d-introduction {
+        gap: 5px;
+        padding: 15px 16px 20px;
+    }
+
+    .plant-3d-introduction model-viewer {
+        height: 260px;
+    }
+
+    .plant-3d-introduction .intro-text h2 {
+        font-size: 19px;
+    }
+
+    .plant-3d-introduction .intro-text p {
+        font-size: 12px;
+    }
+
+    .plant-animation {
+        margin-bottom: 15px;
+    }
+
+    .plant-animation img {
+        max-height: 190px;
+    }
+
+    .plant-card-grid {
+        gap: 10px;
+    }
+
+    .plant-card {
+        padding: 8px;
+        border-radius: 17px;
+    }
+
+    .plant-card-image {
+        height: 180px;
+        border-radius: 12px;
+    }
+
+    .plant-card-title {
+        min-height: 32px;
+        font-size: 12px;
+    }
+
+    .plant-card-description {
+        min-height: 145px;
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .plant-card-description p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .plant-summary {
+        padding: 18px;
+    }
+
+    .plant-summary h2 {
+        font-size: 19px;
+    }
+
+    .plant-summary p {
+        font-size: 13px;
+    }
+
+    .finish-button {
+        padding: 14px;
+    }
+
+
+    /* Jenis tumbuhan */
+
+    #jenis-tumbuhan .plant-introduction {
+        grid-template-columns: 1fr;
+    }
+
+    #jenis-tumbuhan .plant-card-main {
+        grid-template-columns: 42% minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    #jenis-tumbuhan .plant-card-main .plant-card-image {
+        height: 190px;
+    }
+
+    #jenis-tumbuhan .plant-card-content .plant-card-title {
+        font-size: 15px;
+        min-height: 34px;
+        padding: 7px;
+    }
+
+    #jenis-tumbuhan .plant-card-content .plant-card-description,
+    #jenis-tumbuhan .plant-card-content .plant-card-description p {
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
+    #jenis-tumbuhan .plant-example-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #jenis-tumbuhan .plant-example-item {
+        padding: 7px;
+        border-radius: 12px;
+    }
+
+    #jenis-tumbuhan .plant-example-item span {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================
+   HP SANGAT KECIL
+========================= */
+
+@media (max-width: 360px) {
+
+    .plant-introduction {
+        grid-template-columns: 1fr;
+    }
+
+    .plant-card-image {
+        height: 160px;
+    }
+
+    .plant-card-description {
+        min-height: 160px;
+    }
+
+    #jenis-tumbuhan .plant-card-main {
+        grid-template-columns: 40% minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    #jenis-tumbuhan .plant-card-main .plant-card-image {
+        height: 160px;
+    }
+
+    #jenis-tumbuhan .plant-example-grid {
+        gap: 6px;
+    }
+
+    #jenis-tumbuhan .plant-example-item {
+        padding: 5px;
+    }
+
+    #jenis-tumbuhan .plant-example-item span {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================
+   LANDSCAPE
+========================= */
+
+@media screen and (orientation: landscape) {
+
+    .plant-detail-container {
+        max-width: 1100px;
+    }
+
+    .plant-card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* PERBAIKAN LAYOUT MANFAAT TUMBUHAN */
+
+#manfaat-tumbuhan .plant-introduction {
+    display: block;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto 28px;
+    padding: 28px 35px;
+}
+
+#manfaat-tumbuhan .intro-text {
+    width: 100%;
+    max-width: none;
+}
+
+#manfaat-tumbuhan .intro-text p {
+    width: 100%;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+@media (max-width: 700px) {
+    #manfaat-tumbuhan .plant-introduction {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* PERBAIKAN PENGENALAN PERTUMBUHAN TUMBUHAN */
+
+#pertumbuhan-tumbuhan .plant-introduction {
+    display: block;
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto 28px;
+    padding: 28px 35px;
+}
+
+#pertumbuhan-tumbuhan .intro-text {
+    width: 100%;
+    max-width: none;
+}
+
+#pertumbuhan-tumbuhan .intro-text p {
+    width: 100%;
+    margin: 0 0 10px;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+#pertumbuhan-tumbuhan .intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* JARAK TOMBOL KEMBALI */
+#manfaat-tumbuhan ~ .finish-button {
+    margin-top: 25px;
+}
+
+/* VIDEO PERTUMBUHAN TUMBUHAN */
+
+.growth-video {
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto 35px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(50, 90, 60, 0.08);
+}
+
+.growth-video h3 {
+    margin: 0 0 8px;
+    color: #315d43;
+    font-size: 22px;
+}
+
+.growth-video > p {
+    margin: 0 0 20px;
+    color: #637568;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.video-frame {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #17251c;
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.video-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.video-controls button {
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.video-controls button:hover {
+    transform: translateY(-2px);
+}
+
+.video-play {
+    background: #39966b;
+    color: white;
+}
+
+.video-stop {
+    background: #e77970;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .growth-video {
+        padding: 18px;
+    }
+
+    .growth-video h3 {
+        font-size: 19px;
+    }
+
+    .video-controls button {
+        padding: 11px 23px;
+    }
+}
+
+.video-skip {
+    background: #e5f1e8;
+    color: #315d43;
+}

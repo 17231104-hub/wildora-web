@@ -1,0 +1,539 @@
+
+/* =====================================
+   HALAMAN LINGKUNGAN
+===================================== */
+
+.environment-page {
+    min-height: 100vh;
+    padding: 35px 7% 60px;
+    background-image:
+        linear-gradient(rgba(245, 248, 235, 0.45), rgba(245, 248, 235, 0.45)),
+        url("../../assets/lingkung.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 400;
+    color: #45634a;
+}
+
+.environment-page * {
+    box-sizing: border-box;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.environment-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.back-button {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: white;
+    color: #416a48;
+    text-decoration: none;
+    font-size: 25px;
+    transition: 0.25s ease;
+}
+
+.back-button:hover {
+    transform: translateX(-4px);
+    background: #e5f0dc;
+}
+
+.environment-header h1 {
+    margin: 3px 0;
+    color: #315c3c;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.environment-header p {
+    margin: 0;
+    color: #81917b;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* =====================================
+   BANNER
+===================================== */
+
+.environment-banner {
+    padding: 38px 45px;
+    border-radius: 24px;
+    background: #c8e2a9;
+}
+
+.environment-banner h2 {
+    margin: 0 0 10px;
+    color: #315d3b;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.environment-banner p {
+    max-width: 540px;
+    margin: 0;
+    color: #52704d;
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* =====================================
+   NAVIGASI MATERI
+===================================== */
+
+.environment-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0 45px;
+}
+
+.environment-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 165px;
+    min-height: 62px;
+    padding: 16px 25px;
+    border: 2px solid #dce8d0;
+    border-radius: 20px;
+    background: #ffffffed;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 5px 14px #45634a12;
+    transition: all 0.25s ease;
+}
+
+.environment-nav a:nth-child(1) {
+    color: #d17b42;
+}
+
+.environment-nav a:nth-child(2) {
+    color: #548b52;
+}
+
+.environment-nav a:nth-child(3) {
+    color: #438db5;
+}
+
+.environment-nav a:nth-child(4) {
+    color: #a58b3e;
+}
+
+.environment-nav a:hover {
+    background: white;
+    border-color: #b8d29f;
+    transform: translateY(-4px);
+    box-shadow: 0 9px 18px #45634a20;
+}
+
+.environment-nav a:active {
+    transform: scale(0.97);
+}
+
+/* =====================================
+   KONTEN MATERI
+===================================== */
+
+.materi-lingkungan {
+    max-width: 1050px;
+    margin: 0 auto 35px;
+    padding: 35px 40px;
+    border-radius: 28px;
+    background: #fffefaf2;
+    box-shadow: 0 8px 30px #536c3b0d;
+}
+
+.topic-heading {
+    margin-bottom: 20px;
+}
+
+.topic-heading h2 {
+    margin: 5px 0 0;
+    color: #365e3e;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.materi-lingkungan > p {
+    color: #718171;
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+.materi-lingkungan h3 {
+    margin: 28px 0 17px;
+    color: #527c4c;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+/* =====================================
+   GAMBAR MATERI
+===================================== */
+
+.materi-image {
+    width: 100%;
+    margin: 0 0 25px;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+.materi-image img {
+    display: block;
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 24px;
+}
+
+/* =====================================
+   KOTAK INFORMASI
+===================================== */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.info-item {
+    min-height: 150px;
+    padding: 25px;
+    border-radius: 22px;
+    background: #f5f7ee;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px #45634a15;
+}
+
+.info-item h4 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.info-item p {
+    margin: 0;
+    line-height: 1.7;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* =====================================
+   SAMPAH ORGANIK & ANORGANIK
+===================================== */
+
+.organic {
+    background:
+        linear-gradient(rgba(241, 245, 223, 0.65), rgba(241, 245, 223, 0.65)),
+        url("../../assets/organik.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.organic h4 {
+    color: #456d46;
+}
+
+.organic p {
+    color: #64745d;
+}
+
+.inorganic {
+    background:
+        linear-gradient(rgba(232, 241, 233, 0.65), rgba(232, 241, 233, 0.65)),
+        url("../../assets/anorganik.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.inorganic h4 {
+    color: #456d46;
+}
+
+.inorganic p {
+    color: #64745d;
+}
+
+/* =====================================
+   MENJAGA TUMBUHAN
+===================================== */
+
+.plant-care-grid .info-item {
+    background: #f0f5e9;
+    border: 1px solid #dce8d0;
+}
+
+.plant-care-grid .info-item h4 {
+    color: #456b42;
+}
+
+.plant-care-grid .info-item p {
+    color: #64745d;
+}
+
+/* =====================================
+   HEMAT AIR
+===================================== */
+
+.water-tips .info-item {
+    background: #edf6fa;
+    border: 1px solid #d5e7ef;
+}
+
+.water-tips .info-item h4 {
+    color: #39718b;
+}
+
+.water-tips .info-item p {
+    color: #647780;
+}
+
+.blue-tip {
+    margin-top: 22px;
+    padding: 17px 22px;
+    border-radius: 18px;
+    background: #e8f4fb;
+}
+
+.blue-tip p {
+    margin: 0;
+    color: #39718b;
+    line-height: 1.7;
+}
+
+/* =====================================
+   BUMI BERSIH
+===================================== */
+
+.earth-habits .info-item {
+    background: #f5f3e8;
+    border: 1px solid #e8e2c8;
+}
+
+.earth-habits .info-item h4 {
+    color: #7a7040;
+}
+
+.earth-habits .info-item p {
+    color: #716d5c;
+}
+
+.earth-message {
+    margin-top: 24px;
+    padding: 22px 26px;
+    border-radius: 20px;
+    background: rgba(240, 239, 215, 0.9);
+}
+
+.earth-message h3 {
+    margin: 0 0 8px;
+    color: #6d7041;
+}
+
+.earth-message p {
+    margin: 0;
+    color: #77745b;
+    line-height: 1.7;
+}
+
+/* =====================================
+   FOOTER DAN TOMBOL KEMBALI
+===================================== */
+
+.environment-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 35px 15px 10px;
+    text-align: center;
+}
+
+.environment-footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 13px 25px;
+    border-radius: 50px;
+    background: #dcebcf;
+    color: #456d43;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.environment-footer a:hover {
+    background: #c5dfb2;
+    transform: translateY(-4px);
+    box-shadow: 0 7px 15px #45634a20;
+}
+
+.environment-footer a:active {
+    transform: scale(0.96);
+}
+
+/* Tombol kembali ke atas */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 19px;
+    border: none;
+    border-radius: 50px;
+    background: #dcebcf;
+    color: #456d43;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 5px 15px #45634a20;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.back-to-top:hover {
+    background: #c5dfb2;
+    transform: translateY(-5px);
+    box-shadow: 0 9px 18px #45634a25;
+}
+
+.back-to-top:active {
+    transform: scale(0.95);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 700px) {
+
+    .environment-page {
+        padding: 22px 5% 40px;
+        background-attachment: scroll;
+    }
+
+    .environment-header h1 {
+        font-size: 25px;
+    }
+
+    .environment-banner {
+        padding: 25px;
+    }
+
+    .environment-banner h2 {
+        font-size: 24px;
+    }
+
+    .environment-banner p {
+        font-size: 15px;
+    }
+
+    .environment-nav {
+        gap: 11px;
+        margin: 25px 0 35px;
+    }
+
+    .environment-nav a {
+        min-width: 135px;
+        min-height: 54px;
+        padding: 13px 17px;
+        border-radius: 17px;
+        font-size: 15px;
+    }
+
+    .materi-lingkungan {
+        padding: 25px 20px;
+    }
+
+    .topic-heading h2 {
+        font-size: 22px;
+    }
+
+    .materi-image img {
+        height: 280px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-item {
+        min-height: 125px;
+    }
+
+    .back-to-top {
+        right: 15px;
+        bottom: 15px;
+        padding: 11px 16px;
+        font-size: 13px;
+    }
+}
+
+/* KOTAK AIR DAN BUMI: JUDUL SEJAJAR PENJELASAN */
+
+.water-tips .info-item,
+.earth-habits .info-item {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 20px;
+    min-height: 150px;
+    padding: 28px 35px;
+}
+
+.water-tips .info-item h4,
+.earth-habits .info-item h4 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.water-tips .info-item p,
+.earth-habits .info-item p {
+    line-height: 1.7;
+}
+
+/* Tampilan HP */
+@media (max-width: 700px) {
+    .water-tips .info-item,
+    .earth-habits .info-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        min-height: auto;
+        padding: 22px;
+    }
+}

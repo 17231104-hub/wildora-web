@@ -1,0 +1,22 @@
+
+{
+  "id": "/",
+  "name": "WILDORA",
+  "short_name": "WILDORA",
+  "description": "Aplikasi pembelajaran multimedia interaktif WILDORA",
+  "start_url": "/pages/welcome.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#eaf5e6",
+  "theme_color": "#eaf5e6",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

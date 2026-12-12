@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Materi WILDORA</title>
+
+    <link rel="stylesheet" href="../css/global.css?v=2">
+    <link rel="stylesheet" href="../css/materi.css?v=1">
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="materi-header">
+        <a href="index.html" class="back-button">←</a>
+
+        <div class="materi-heading">
+            <h1 id="judulKategori">Materi</h1>
+            <p id="deskripsiKategori">Yuk, belajar hal baru!</p>
+        </div>
+    </header>
+
+    <main class="materi-container">
+        <div class="materi-grid" id="daftarMateri"></div>
+    </main>
+
+    <script>
+        const dataMateri = {
+            tumbuhan: {
+                judul: "Dunia Tumbuhan",
+                deskripsi: "Yuk, kenali dunia tumbuhan!",
+                materi: [
+                    {
+                        judul: "Bagian-Bagian Tumbuhan",
+                        deskripsi: "Mengenal akar, batang, daun, bunga, buah, dan biji.",
+                        id: "bagian-tumbuhan"
+                    },
+                    {
+                        judul: "Jenis-Jenis Tumbuhan",
+                        deskripsi: "Mengenal berbagai jenis tumbuhan di sekitar kita.",
+                        id: "jenis-tumbuhan"
+                    },
+                    {
+                        judul: "Pertumbuhan Tumbuhan",
+                        deskripsi: "Belajar bagaimana tumbuhan tumbuh dari biji.",
+                        id: "pertumbuhan-tumbuhan"
+                    },
+                    {
+                        judul: "Manfaat Tumbuhan",
+                        deskripsi: "Mengetahui manfaat tumbuhan bagi kehidupan.",
+                        id: "manfaat-tumbuhan"
+                    }
+                ]
+            }
+        };
+
+        const parameter = new URLSearchParams(window.location.search);
+        const kategori = parameter.get("kategori") || "tumbuhan";
+
+        const halamanKhusus = {
+            ekosistem: "materi/ekosistem.html",
+            lingkungan: "materi/lingkungan.html"
+        };
+
+        if (halamanKhusus[kategori]) {
+            window.location.replace(halamanKhusus[kategori]);
+        } else {
+            tampilkanMateri();
+        }
+
+        function tampilkanMateri() {
+            const data = dataMateri[kategori] || dataMateri.tumbuhan;
+
+            document.body.classList.add("kategori-" + kategori);
+
+            document.getElementById("judulKategori").textContent = data.judul;
+            document.getElementById("deskripsiKategori").textContent = data.deskripsi;
+
+            document.title = data.judul + " - WILDORA";
+
+            const daftarMateri = document.getElementById("daftarMateri");
+
+            data.materi.forEach(item => {
+                const card = document.createElement("a");
+
+                card.className = "materi-card";
+                card.href = "materi/tumbuhan.html#" + item.id;
+
+                card.innerHTML = `
+                    <div class="materi-info">
+                        <h2>${item.judul}</h2>
+                        <p>${item.deskripsi}</p>
+                    </div>
+
+                    <span class="materi-arrow">→</span>
+                `;
+
+                daftarMateri.appendChild(card);
+            });
+        }
+    </script>
+
+</body>
+</html>

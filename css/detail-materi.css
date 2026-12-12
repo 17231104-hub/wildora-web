@@ -1,0 +1,369 @@
+
+/* HALAMAN DETAIL TUMBUHAN */
+
+.plant-detail-page {
+    background: #d4eeeb;
+    min-height: 100vh;
+}
+
+
+/* HEADER */
+
+.detail-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+    padding-top: 25px;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 14px;
+    background: white;
+
+    color: #315c3b;
+    text-decoration: none;
+    font-size: 27px;
+
+    box-shadow: 0 4px 12px rgba(40, 80, 50, 0.08);
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 5px;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #71977b;
+}
+
+.detail-header h1 {
+    width: 100%;
+    font-size: 23px;
+    line-height: 1.3;
+    color: #254d35;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+
+/* KONTEN */
+
+.plant-detail-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 10px 5% 45px;
+}
+
+
+/* PENJELASAN AWAL */
+
+.plant-introduction {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+
+    padding: 22px;
+    margin-bottom: 25px;
+
+    border-radius: 25px;
+    background: white;
+
+    box-shadow: 0 5px 15px rgba(40, 80, 50, 0.05);
+}
+
+.intro-plant {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 145px;
+
+    border-radius: 20px;
+    background: #eef8e8;
+
+    font-size: 95px;
+}
+
+.intro-text h2 {
+    margin-bottom: 12px;
+
+    font-size: 22px;
+    color: #315c3b;
+}
+
+.intro-text p {
+    margin-bottom: 9px;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    color: #647b68;
+}
+
+
+/* GRID CARD */
+
+.plant-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* CARD */
+
+.plant-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+    padding: 12px;
+
+    border-radius: 23px;
+    background: rgba(255, 255, 255, 0.95);
+
+    border: 2px solid #b9dedb;
+
+    box-shadow: 0 5px 12px rgba(40, 80, 50, 0.06);
+
+    transition: transform 0.2s;
+}
+
+.plant-card:active {
+    transform: scale(0.97);
+}
+
+
+/* FOTO CARD TUMBUHAN */
+
+.plant-card-image {
+    width: 100%;
+    height: 125px;
+    margin-bottom: 8px;
+
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f3f8ef;
+}
+
+.plant-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* BIJI TANPA FOTO */
+
+.seed-image {
+    font-size: 75px;
+}
+
+
+/* NAMA BAGIAN */
+
+.plant-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 32px;
+
+    margin-bottom: 10px;
+    padding: 5px;
+
+    border-radius: 9px;
+
+    background: #e9f5f3;
+    border: 1px solid #c1e0dc;
+
+    color: #315c3b;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* PENJELASAN */
+
+.plant-card-description {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 125px;
+
+    padding: 12px;
+
+    border-radius: 16px;
+    background: #f8fcfa;
+
+    border: 1px solid #dceee9;
+}
+
+.plant-card-description p {
+    font-size: 12px;
+    line-height: 1.7;
+
+    color: #526d5a;
+    text-align: center;
+}
+
+
+/* RANGKUMAN */
+
+.plant-summary {
+    padding: 23px;
+    margin-top: 25px;
+    margin-bottom: 22px;
+
+    border-radius: 23px;
+    background: #e9f5d9;
+}
+
+.plant-summary h2 {
+    margin-bottom: 12px;
+
+    font-size: 21px;
+    color: #315c3b;
+}
+
+.plant-summary p {
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: #526d50;
+}
+
+
+/* TOMBOL KEMBALI */
+
+.finish-button {
+    display: block;
+
+    padding: 15px;
+
+    border-radius: 17px;
+    background: #315c3b;
+
+    color: white;
+    text-decoration: none;
+    text-align: center;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.finish-button:active {
+    transform: scale(0.97);
+}
+
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+
+    .detail-header h1 {
+        font-size: 20px;
+    }
+
+    .plant-detail-container {
+        padding: 8px 3% 35px;
+    }
+
+    .plant-introduction {
+        grid-template-columns: 100px minmax(0, 1fr);
+        gap: 13px;
+        padding: 15px;
+    }
+
+    .intro-plant {
+        min-height: 120px;
+        font-size: 65px;
+    }
+
+    .intro-text h2 {
+        font-size: 18px;
+    }
+
+    .intro-text p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .plant-card-grid {
+        gap: 10px;
+    }
+
+    .plant-card {
+        padding: 8px;
+        border-radius: 17px;
+    }
+
+    .plant-card-image {
+        height: 95px;
+        border-radius: 12px;
+    }
+
+    .plant-card-title {
+        font-size: 12px;
+        min-height: 29px;
+    }
+
+    .plant-card-description {
+        min-height: 145px;
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    .plant-card-description p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .seed-image {
+        font-size: 55px;
+    }
+}
+
+
+/* HP SANGAT KECIL */
+
+@media (max-width: 360px) {
+
+    .plant-introduction {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-plant {
+        min-height: 100px;
+        font-size: 70px;
+    }
+
+    .plant-card-image {
+        height: 80px;
+    }
+
+    .plant-card-description {
+        min-height: 160px;
+    }
+}

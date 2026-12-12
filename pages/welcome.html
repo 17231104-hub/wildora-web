@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WILDORA - Selamat Datang</title>
+
+    <link rel="stylesheet" href="../css/splash.css?v=6">
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="../manifest.json">
+</head>
+
+<body class="splash-body">
+
+    <button id="soundButton" class="sound-button" type="button">
+        🔇
+    </button>
+
+    <main class="splash-screen">
+
+        <div class="splash-content">
+
+            <!-- LOGO TEKS WILDORA -->
+            <h1 class="splash-logo">
+                WILDORA
+            </h1>
+
+            <!-- SAMBUTAN -->
+            <div class="splash-welcome">
+                <h2>Petualangan Belajar Dimulai!</h2>
+                <p>Yuk, belajar seru bersama WILDORA!</p>
+            </div>
+
+            <!-- TOMBOL MULAI -->
+            <a href="index.html" class="splash-button">
+                START
+            </a>
+
+        </div>
+
+    </main>
+
+    <audio id="backsound" loop preload="auto">
+        <source src="../assets/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const backsound = document.getElementById("backsound");
+        const soundButton = document.getElementById("soundButton");
+        const tombolMulai = document.querySelector(".splash-button");
+
+        backsound.volume = 1;
+
+        soundButton.addEventListener("click", async function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (backsound.paused) {
+                try {
+                    await backsound.play();
+                    soundButton.textContent = "🔊";
+                } catch (error) {
+                    console.error("Musik gagal diputar:", error);
+                }
+            } else {
+                backsound.pause();
+                soundButton.textContent = "🔇";
+            }
+        });
+
+        backsound.addEventListener("play", function() {
+            soundButton.textContent = "🔊";
+        });
+
+        backsound.addEventListener("pause", function() {
+            soundButton.textContent = "🔇";
+        });
+
+        tombolMulai.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            sessionStorage.setItem("posisiMusik", backsound.currentTime);
+            sessionStorage.setItem("musikAktif", !backsound.paused);
+
+            window.location.href = "index.html";
+        });
+    </script>
+
+</body>
+</html>
